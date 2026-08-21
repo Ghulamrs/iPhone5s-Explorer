@@ -24,6 +24,7 @@
 		969FD71F20FC7A3A0084528C /* ExplorerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969FD71E20FC7A3A0084528C /* ExplorerUITests.swift */; };
 		96F1CBC423EFCA6100EC6BEB /* NetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1CBC323EFCA6000EC6BEB /* NetStatus.swift */; };
 		BE447AECE1827D54482155E4 /* SQLite3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B503A3839D535093F654F7 /* SQLite3.swift */; };
+		CCA18713DBFEB5F68D0B00C4 /* DeviceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F81F836D6087B38112B9B5 /* DeviceSession.swift */; };
 		D6BB0E3F50BB10675F9A025E /* FadingAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534595622A6720E75C75272C /* FadingAudioEngine.swift */; };
 /* End PBXBuildFile section */
 
@@ -88,6 +89,7 @@
 		A2B8B1FFD0D29E361CC5D32B /* Pods-ExplorerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerTests/Pods-ExplorerTests.release.xcconfig"; sourceTree = "<group>"; };
 		D2321CF8AA5A9F52662B3476 /* MeraKoi.m4a */ = {isa = PBXFileReference; includeInIndex = 1; name = MeraKoi.m4a; path = MeraKoi.m4a; sourceTree = "<group>"; };
 		E1BA04C1DCBAEF5AC12B4164 /* Pods-ExplorerUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerUITests/Pods-ExplorerUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		F5F81F836D6087B38112B9B5 /* DeviceSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceSession.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,6 +158,7 @@
 				60B503A3839D535093F654F7 /* SQLite3.swift */,
 				534595622A6720E75C75272C /* FadingAudioEngine.swift */,
 				D2321CF8AA5A9F52662B3476 /* MeraKoi.m4a */,
+				F5F81F836D6087B38112B9B5 /* DeviceSession.swift */,
 			);
 			path = Explorer;
 			sourceTree = "<group>";
@@ -428,6 +431,7 @@
 				5EF669E8CED048CC81594FA5 /* MovingAverage.swift in Sources */,
 				BE447AECE1827D54482155E4 /* SQLite3.swift in Sources */,
 				D6BB0E3F50BB10675F9A025E /* FadingAudioEngine.swift in Sources */,
+				CCA18713DBFEB5F68D0B00C4 /* DeviceSession.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

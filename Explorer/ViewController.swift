@@ -78,7 +78,18 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
 
         NetMonitor()
         configureLocationManager()
-        p1   = UserPreference.users[Int(eye)].coordinate
+
+        // Identity comes from the account the server confirmed, not from the
+        // constant below it. eye stays only as the value used before anyone
+        // has signed in.
+        if DeviceSession.isIdentified { eye = UInt(DeviceSession.pid) }
+
+        // users is a list, and eye is a user_id - indexing one by the other
+        // read the wrong device (id 3 fetched element 3, which is id 6) and
+        // would run off the end entirely once eye came from the server.
+        if let me = UserPreference.users.first(where: { $0.id == eye }) {
+            p1 = me.coordinate
+        }
         park = CLLocation(latitude: p1.latitude, longitude: p1.longitude)
         if let p2 = UserPreference.shared.loadCoordinate() {
             park = p2
@@ -93,6 +104,55 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
         center.requestAuthorization(options: [.alert, .sound]) { granted, error in }
 
         setupTimer()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        // Without a token this build is on the branch setCLLocationi.php is
+        // about to delete. It would not crash when that lands - it would post,
+        // be refused, receive an empty list and look like a walk nobody took.
+        if !DeviceSession.isIdentified && !askedToSignIn {
+            askedToSignIn = true
+            promptForSignIn()
+        }
+    }
+
+    var askedToSignIn = false
+
+    func promptForSignIn(message: String? = nil) {
+        let alert = UIAlertController(
+            title: "Sign in",
+            message: message ?? "This device posts as whoever signs in here. Until it does, the server cannot tell it apart from any other.",
+            preferredStyle: .alert)
+
+        alert.addTextField { $0.placeholder = "Name"; $0.autocapitalizationType = .none; $0.autocorrectionType = .no }
+        alert.addTextField { $0.placeholder = "Password"; $0.isSecureTextEntry = true }
+
+        alert.addAction(UIAlertAction(title: "Sign in", style: .default) { [weak self] _ in
+            let name = (alert.textFields?.first?.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let pass = alert.textFields?.last?.text ?? ""
+            guard !name.isEmpty, !pass.isEmpty else {
+                self?.promptForSignIn(message: "Both a name and a password are needed.")
+                return
+            }
+            DeviceSession.signIn(name: name, password: pass, urlPath: UserPreference.url) { result in
+                switch result {
+                case .success(let pid):
+                    self?.eye = UInt(pid)
+                    self?.tid = UInt(pid)
+                    self?.makeMarkers()
+                case .failure(let why):
+                    self?.promptForSignIn(message: why.readable)
+                }
+            }
+        })
+
+        // Refusing is allowed: the endpoint still accepts an untokened post
+        // today, so the walk is still recorded. It stops being allowed at
+        // stage two, which is why the ask comes back on the next launch.
+        alert.addAction(UIAlertAction(title: "Not now", style: .cancel))
+        present(alert, animated: true)
     }
     
     func setupTimer() {

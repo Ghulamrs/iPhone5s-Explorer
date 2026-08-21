@@ -155,23 +155,33 @@ class CLLRelayAndRequest: Encodable {
     var pid: UInt32
     var lox: [CLLocation]
     var tid: [String: UInt] // [String(id): uid] // last received update vector
+    // The bearer token from appAuth.php, read from the Keychain as the packet
+    // is built. pid alone is only what the sender claims to be; this is the
+    // part the server can check, and setCLLocationi.php prefers it - it sets
+    // $pid from the token and treats the body's pid as a claim to verify.
+    // Empty until this device has signed in, which the endpoint still accepts
+    // today and will stop accepting at stage two.
+    var token: String
 
     enum CodingKeys: String, CodingKey {
         case pid
         case lox
         case tid
+        case token
     }
 
     init(pid: UInt32, loc: [CLLocation], tid: [String: UInt]) {
         self.pid = pid
         self.lox = loc
         self.tid = tid
+        self.token = DeviceSession.token
     }
 
     init(pid: UInt32, loc: [CLLocation]) {
         self.pid = pid
         self.lox = loc
         self.tid = [:]
+        self.token = DeviceSession.token
     }
 
     convenience init(pid: UInt32) {

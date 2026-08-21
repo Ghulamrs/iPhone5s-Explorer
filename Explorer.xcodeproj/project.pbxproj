@@ -61,6 +61,7 @@
 
 /* Begin PBXFileReference section */
 		031D316C9C5EAB65C87D1272 /* Pods-ExplorerUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerUITests/Pods-ExplorerUITests.release.xcconfig"; sourceTree = "<group>"; };
+		1C51BEE49DE3AC452CF3B5D3 /* Explorer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Explorer.debug.xcconfig; sourceTree = "<group>"; };
 		46DBA737897220364752A218 /* Pods-Explorer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Explorer.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Explorer/Pods-Explorer.debug.xcconfig"; sourceTree = "<group>"; };
 		534595622A6720E75C75272C /* FadingAudioEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FadingAudioEngine.swift; path = FadingAudioEngine.swift; sourceTree = "<group>"; };
 		5AB2D3A04C4938DEA47A5FA2 /* Pods_ExplorerUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExplorerUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -84,6 +85,7 @@
 		969FD71E20FC7A3A0084528C /* ExplorerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorerUITests.swift; sourceTree = "<group>"; };
 		969FD72020FC7A3A0084528C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		96F1CBC323EFCA6000EC6BEB /* NetStatus.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetStatus.swift; sourceTree = "<group>"; };
+		9780AFB74A6FED43B0874E9E /* Explorer.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Explorer.release.xcconfig; sourceTree = "<group>"; };
 		A0B506C54CFA3F75DE9EC73F /* Pods_ExplorerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExplorerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0EDD1488E897A628901C02B /* Location-Datatypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Location-Datatypes.swift"; path = "Location-Datatypes.swift"; sourceTree = "<group>"; };
 		A2B8B1FFD0D29E361CC5D32B /* Pods-ExplorerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerTests/Pods-ExplorerTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -129,6 +131,8 @@
 				969FD6FC20FC7A390084528C /* Products */,
 				A9EB3308AB734C3E80023633 /* Pods */,
 				E10DDFA3CF215A784D17E203 /* Frameworks */,
+				1C51BEE49DE3AC452CF3B5D3 /* Explorer.debug.xcconfig */,
+				9780AFB74A6FED43B0874E9E /* Explorer.release.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -605,7 +609,7 @@
 		};
 		969FD72420FC7A3A0084528C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 46DBA737897220364752A218 /* Pods-Explorer.debug.xcconfig */;
+			baseConfigurationReference = 1C51BEE49DE3AC452CF3B5D3 /* Explorer.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -629,7 +633,7 @@
 		};
 		969FD72520FC7A3A0084528C /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 962020A7539C43F17C104A48 /* Pods-Explorer.release.xcconfig */;
+			baseConfigurationReference = 9780AFB74A6FED43B0874E9E /* Explorer.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";

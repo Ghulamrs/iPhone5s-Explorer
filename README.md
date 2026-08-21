@@ -125,6 +125,71 @@ Already handled for iOS 12: `courseAccuracy` and its initialiser (13.4),
 `CLLocationManager.authorizationStatus` (14), and `systemGreen`/`systemTeal`
 (13), which are written out as the literals they stand for.
 
+## Keeping this buildable, without help
+
+**Nothing old is involved.** No old Mac, no old Xcode, no virtual machine. This is
+built with the current macOS and the current Xcode, the same ones you use for any
+other app. Three things make it reach a 2013 phone, and none of them is a legacy tool:
+
+1. `IPHONEOS_DEPLOYMENT_TARGET = 12.0` — one build setting.
+2. GoogleMaps **3.8.0**, checked into `Pods/` so nothing has to be resolved.
+3. The install goes through `ideviceinstaller`, because Xcode cannot see an iOS 12
+   device. That is the only step that differs from normal work.
+
+### Day to day
+
+Open `Explorer.xcworkspace` in Xcode and work normally. Editing, building (⌘B),
+warnings, jump-to-definition, refactoring — all of it behaves as usual, and the base
+configuration carries the Maps key so a GUI build is complete.
+
+The single difference: **⌘R will not run it on the phone.** Xcode has no developer
+disk image for iOS 12, so the device does not appear. Use this instead:
+
+```bash
+./build-and-install.sh
+```
+
+That is the whole workflow. Edit in Xcode, install with the script.
+
+### The compiler is your guardrail
+
+At a 12.0 deployment target Xcode **refuses to build** anything newer than iOS 12
+rather than letting it reach the phone and crash. So port features from the modern app
+freely: if it compiles, the 5s can run it. When it objects, wrap the call:
+
+```swift
+if #available(iOS 13.4, *) { /* the new way */ } else { /* what 12.5 can do */ }
+```
+
+### What will eventually break, and what to do about it
+
+**The one real cliff is Xcode raising its minimum deployment target.** Today the SDK
+still allows 12.0. One day an Xcode release will not, and that is the moment this stops
+building. Check before every Xcode upgrade:
+
+```bash
+plutil -p $(xcrun --sdk iphoneos --show-sdk-path)/SDKSettings.plist | grep MinimumDeploymentTarget
+```
+
+While that prints `12.0` you are fine. **If a new Xcode raises it, do not delete the
+old one** — keep the working `Xcode.app` (rename it, e.g. `Xcode-26.app`) and point at
+it when building this project:
+
+```bash
+sudo xcode-select -s /Applications/Xcode-26.app/Contents/Developer
+```
+
+An archived Xcode that still targets iOS 12 is the whole insurance policy. It costs
+disk space and nothing else.
+
+**Two smaller ones.** The provisioning profile expires and must be regenerated — just
+re-run the script, which does it, while the Apple Developer membership is current. And
+`ideviceinstaller` comes from Homebrew, so `brew upgrade` keeps it working with the
+phone.
+
+**None of this affects the iPhone 11 app.** That is ordinary modern development against
+the current SDK, unchanged.
+
 ## Two traps worth knowing
 
 **Build outside the checkout.** macOS stamps the repository with a

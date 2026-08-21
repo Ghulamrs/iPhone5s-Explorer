@@ -1,0 +1,13 @@
+// Explorer.release.xcconfig
+//
+// The target's base configuration. It pulls in CocoaPods' generated settings
+// first, then your untracked Config.xcconfig on top, so a build started from
+// Xcode's own Build button carries the Maps key exactly as the command-line
+// build does. Without this the key is empty in the GUI and the map draws blank
+// with nothing to say why.
+//
+// The include of Config.xcconfig is optional (#include?) so a fresh clone with
+// no key still builds - it just cannot draw a map until you make one.
+
+#include "Pods/Target Support Files/Pods-Explorer/Pods-Explorer.release.xcconfig"
+#include? "Config.xcconfig"

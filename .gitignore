@@ -1,0 +1,7 @@
+# Local, untracked build settings holding a billable credential.
+Config.xcconfig
+
+# Per-user Xcode state, which says nothing about the project.
+xcuserdata/
+*.xcuserstate
+.DS_Store

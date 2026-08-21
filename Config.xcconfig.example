@@ -1,0 +1,8 @@
+// Config.xcconfig
+//
+// Local, untracked build settings. The key below is a billable credential and
+// must not enter git history. Copy this file to Config.xcconfig and fill in
+// your own key, restricted in the Google Cloud console to the bundle id
+// PQR.Explorer.
+
+GOOGLE_MAPS_API_KEY = YOUR_GOOGLE_MAPS_API_KEY_HERE

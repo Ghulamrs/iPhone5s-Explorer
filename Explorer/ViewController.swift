@@ -20,12 +20,34 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        // The password fields are left over from a check that no longer gates
+        // anything: every call after login names the user by pid alone, so the
+        // secret is asked for once and then never verified again. Hide them.
+        password.isHidden = true
+        password2.isHidden = true
+
 //        user.saveUserInfo()
-        if user.loadUserInfo() != nil { // check! if already stored profile
-            print("User: \(String(describing: user.pid)), Name: \(String(describing: user.name)) ")
-//            let message = String("Pid: \(user.pid), Name: \(user.name) ")
-            if user.pid > 0 { self.performSegue(withIdentifier: "SkipLogin", sender: self) }
-        }
+        _ = user.loadUserInfo() // check! if already stored profile
+    }
+
+    // A "presentation" segue asked for in viewDidLoad is thrown away, because
+    // the view is not in the window yet. Ask once the screen is really up.
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        guard !hasEntered else { return }
+        if let pid = user.pid, pid > 0 { enter(pid: pid, name: user.name ?? "unknown") }
+    }
+
+    var hasEntered = false
+
+    // One way in, so no path can quietly stop short of the map.
+    func enter(pid: UInt, name: String) {
+        guard !hasEntered else { return }
+        hasEntered = true
+        user.update(pid: pid, name: name)
+        user.saveUserInfo()
+        self.performSegue(withIdentifier: "SkipLogin", sender: self)
     }
     
     func selectUrlPath(act: UIAlertAction) {
@@ -46,18 +68,20 @@ class ViewController: UIViewController {
     }
 
     @IBAction func SignUp(_ sender: UIButton) {
-        if(username.hasText && password.hasText && password2.hasText) {
-            let usernameLength = (username.text?.count)!
-            let passwordLength = (password.text?.count)!
-            if(usernameLength >= 3 && passwordLength > 5 && password.text == password2.text) {
-                loginMessage()
-            } else {
-                let message = "Passwords enetered do not match !!!"
-                self.showAlert(title: "Error", message: message)
-            }
+        let name = (username.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name.count >= 3 else {
+            self.showAlert(title: "Error", message: "Please enter a name of at least three letters !!!")
+            return
+        }
+
+        // A name already known here resolves to its pid without asking the
+        // server, which is what makes the password unnecessary rather than
+        // merely hidden. An unknown name still has to go and ask.
+        let known = ReRegister(name: name)
+        if known > 0 {
+            enter(pid: known, name: name)
         } else {
-            let message = "Please enter username and/or password !!!"
-            self.showAlert(title: "Error", message: message)
+            loginMessage(name: name)
         }
     }
 
@@ -74,40 +98,48 @@ class ViewController: UIViewController {
         exit(0)
     }
 
-    func loginMessage() {
+    func loginMessage(name: String) {
         let url = URL(string: user.url + "/" + "login.php")
         var urlrequest = URLRequest(url: url!)
         urlrequest.httpMethod = "POST"
 
-        let postString = String("name="+username.text!+"&pswd="+password.text!+"&option=0")
+        let postString = String("name="+name+"&pswd=&option=0")
         urlrequest.httpBody = postString.data(using: .utf8, allowLossyConversion: true)
         URLSession.shared.dataTask(with: urlrequest, completionHandler: { (data, response, error) in
-            
-            if error != nil {
-                print("Failed to get data from url")
-                return
-            }
 
-            do {
-                let decoder = JSONDecoder()
-                self.response = [try decoder.decode(Response.self, from: data!)]
+            // Every way out of here ends on the main queue saying something.
+            // The old version printed to a console the phone cannot show and
+            // left the button looking broken.
+            func fail(_ why: String) {
                 DispatchQueue.main.async {
-                    self.CloseUp()
+                    self.showAlert(title: "Cannot sign in", message: why + "\n\nKnown names: gra, namrah, ahsan, erfa, gra1, asif, yasin, shan, saeed, samar, gra2")
                 }
             }
+
+            if let error = error { fail("The server could not be reached.\n\(error.localizedDescription)"); return }
+            guard let data = data else { fail("The server sent nothing back."); return }
+
+            do {
+                let decoded = try JSONDecoder().decode(Response.self, from: data)
+                self.response = [decoded]
+                DispatchQueue.main.async { self.CloseUp(name: name) }
+            }
             catch {
-                print(error)
+                fail("The server's answer could not be read.\n\(error.localizedDescription)")
             }
         }).resume()
     }
 
-    func CloseUp() {
+    func CloseUp(name: String) {
         let result = Int(response[0].success)
         if  result >= 0 {
             var pid = UInt(result)
-            if pid==0 { pid = ReRegister( name: username.text!) }
-            user.update(pid: pid, name: username.text!)
-            user.saveUserInfo()
+            if pid==0 { pid = ReRegister(name: name) }
+            if pid == 0 {
+                showAlert(title: "Cannot sign in", message: "The server does not know the name \"\(name)\".\n\nKnown names: gra, namrah, ahsan, erfa, gra1, asif, yasin, shan, saeed, samar, gra2")
+                return
+            }
+            enter(pid: pid, name: name)
         }
         else {
             ErrorRegistration(msg: response[0].message)
@@ -125,8 +157,9 @@ class ViewController: UIViewController {
         let existingUsers:[String] = ["unknown", "gra", "namrah", "ahsan", "erfa", "gra1", "asif", "yasin", "shan", "saeed", "samar", "gra2"]
 //        let existingUsers1:[String] = ["unknown", "Allah-o-Akbar", "gra", "asif", "ahsan", "gra1", "invalid"]
 //        if user.url.contains("morningwalk") {
+            let wanted = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             for i in 1..<existingUsers.count {
-                if existingUsers[i].contains(name) && name.contains(existingUsers[i]) {
+                if existingUsers[i].lowercased() == wanted {
                     return UInt(i)
                 }
             }

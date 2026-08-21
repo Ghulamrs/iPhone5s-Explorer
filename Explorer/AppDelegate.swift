@@ -15,7 +15,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-        GMSServices.provideAPIKey("")
+        // The key is a billable credential, so it is injected at build time
+        // from an untracked Config.xcconfig and read back out of the bundle,
+        // rather than being written into a file this repository publishes.
+        let key = Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String ?? ""
+        GMSServices.provideAPIKey(key)
         return true
     }
 

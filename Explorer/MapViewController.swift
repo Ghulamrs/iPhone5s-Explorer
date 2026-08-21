@@ -50,14 +50,20 @@ class MapViewController: UIViewController, CLLocationManagerDelegate, GMSMapView
         
         NetMonitor()
         configureLocationManager()
-        let info = userPreference.pid
-        if  info != nil {
-            self.pid = info!
-            park = userPreference.lox
-            
-            initMapView()
-            installSendReceiveTasks()
-        }
+
+        // initMapView() is what puts the map on screen, by replacing this
+        // controller's storyboard view. That view is only a placeholder reading
+        // "Please restart app to continue", so skipping the call strands the
+        // reader on it with no way forward. Draw the map whatever the stored
+        // pid turns out to be.
+        self.pid = userPreference.pid ?? 0
+        if userPreference.lox != nil { park = userPreference.lox }
+
+        initMapView()
+
+        // The send/receive loops name the user by pid, so they still wait for
+        // a real one rather than talking to the server as nobody.
+        if self.pid > 0 { installSendReceiveTasks() }
     }
     
     func initMapView() {

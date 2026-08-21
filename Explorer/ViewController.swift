@@ -39,8 +39,13 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
     var lock: CLLocation = CLLocation.zero1
     var firstCall: Bool = true // One-time check to send first packet to ground
     var lox: [CLLResponse]? // ground data location array
-    var tid: UInt = 3 // tracking id
-    var eye: UInt = 3 // My marker index
+    // Zero means nobody has signed in. It used to be 3, which the server calls
+    // iPhoneXI - so an unsigned handset wrote its walk into another device's
+    // track, and whichever row arrived second was dropped by the unique key on
+    // (user_id, rec_at) with nothing said. Naming nobody is refused by the
+    // server, which is the honest outcome; the readings wait in the buffer.
+    var tid: UInt = 0 // tracking id
+    var eye: UInt = 0 // My marker index
     var locations = [CLLocation]() // current location set
     var lockCount: Int = 0
     var p1 = CLLocation.zero1.coordinate // tracking user last location
@@ -475,7 +480,11 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
             loc: locations, // Array(locations.prefix(10)), // only select first 10 locations
             tid: lid)
         sendCLLocations(ls: lock) { result in
-            if result { // Mutate locations safely on the dedicated queue
+            // An unauthorised post is answered with 200 and an empty list,
+            // which decodes as cleanly as a real answer - so "it parsed" is not
+            // "it was stored", and clearing on that alone throws the walk away.
+            // Only a device the server can name may drop what it has sent.
+            if result && DeviceSession.isIdentified { // Mutate locations safely on the dedicated queue
                 self.locationQueue.async {
                     if self.lockCount < self.locations.count {
                         if self.lockCount > 0 { self.locations.removeFirst(self.lockCount) }

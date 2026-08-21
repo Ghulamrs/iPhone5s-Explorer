@@ -8,13 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		0F9DF6694B4563E46B3040F1 /* Pods_ExplorerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0B506C54CFA3F75DE9EC73F /* Pods_ExplorerTests.framework */; };
+		3A899B6B1B9B25DC97601C2A /* MeraKoi.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D2321CF8AA5A9F52662B3476 /* MeraKoi.m4a */; };
+		48344A86DD982BD214C2D3E7 /* Location-Datatypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EDD1488E897A628901C02B /* Location-Datatypes.swift */; };
+		5EF669E8CED048CC81594FA5 /* MovingAverage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A99CA0F0E830018A5A7D98 /* MovingAverage.swift */; };
 		6424EBC6375C42AEFD067DA0 /* Pods_ExplorerUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AB2D3A04C4938DEA47A5FA2 /* Pods_ExplorerUITests.framework */; };
 		9606EE76236B1F09005E2FF9 /* Pods_Explorer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 845214B91C4EF00FF549A5A0 /* Pods_Explorer.framework */; };
 		9606EE77236B1F09005E2FF9 /* Pods_Explorer.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 845214B91C4EF00FF549A5A0 /* Pods_Explorer.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		96572C402441A50800648E30 /* TableView3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96572C3F2441A50800648E30 /* TableView3.swift */; };
-		9660082F24237319003D3F48 /* MemberData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9660082E24237319003D3F48 /* MemberData.swift */; };
 		967289FF211370F100DEC9AF /* UserPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967289FE211370F100DEC9AF /* UserPreference.swift */; };
-		96937EA724413F5C00FC565E /* TableView2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96937EA624413F5C00FC565E /* TableView2.swift */; };
 		969FD6FF20FC7A390084528C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969FD6FE20FC7A390084528C /* AppDelegate.swift */; };
 		969FD70120FC7A390084528C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969FD70020FC7A390084528C /* ViewController.swift */; };
 		969FD70420FC7A390084528C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 969FD70220FC7A390084528C /* Main.storyboard */; };
@@ -22,13 +22,9 @@
 		969FD70920FC7A3A0084528C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 969FD70720FC7A3A0084528C /* LaunchScreen.storyboard */; };
 		969FD71420FC7A3A0084528C /* ExplorerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969FD71320FC7A3A0084528C /* ExplorerTests.swift */; };
 		969FD71F20FC7A3A0084528C /* ExplorerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969FD71E20FC7A3A0084528C /* ExplorerUITests.swift */; };
-		96AB076924235F4A0065C8AC /* MemberViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AB076824235F4A0065C8AC /* MemberViewCell.swift */; };
-		96B370C22222611B003CC33F /* SQLite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B370C12222611B003CC33F /* SQLite.swift */; };
-		96E05DAE211A1C5000C2F6CA /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E05DAD211A1C5000C2F6CA /* Records.swift */; };
-		96E05DB0211A1F6A00C2F6CA /* MapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E05DAF211A1F6A00C2F6CA /* MapViewController.swift */; };
 		96F1CBC423EFCA6100EC6BEB /* NetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1CBC323EFCA6000EC6BEB /* NetStatus.swift */; };
-		96F4A55C243317BB00E7481C /* TableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F4A55B243317BB00E7481C /* TableView.swift */; };
-		96FCB3D324430F36000B2C2C /* Messager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96FCB3D224430F36000B2C2C /* Messager.swift */; };
+		BE447AECE1827D54482155E4 /* SQLite3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B503A3839D535093F654F7 /* SQLite3.swift */; };
+		D6BB0E3F50BB10675F9A025E /* FadingAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534595622A6720E75C75272C /* FadingAudioEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,14 +61,14 @@
 /* Begin PBXFileReference section */
 		031D316C9C5EAB65C87D1272 /* Pods-ExplorerUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerUITests/Pods-ExplorerUITests.release.xcconfig"; sourceTree = "<group>"; };
 		46DBA737897220364752A218 /* Pods-Explorer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Explorer.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Explorer/Pods-Explorer.debug.xcconfig"; sourceTree = "<group>"; };
+		534595622A6720E75C75272C /* FadingAudioEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FadingAudioEngine.swift; path = FadingAudioEngine.swift; sourceTree = "<group>"; };
 		5AB2D3A04C4938DEA47A5FA2 /* Pods_ExplorerUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExplorerUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F755C1BB6E839E7836EBDE6 /* Pods-ExplorerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerTests/Pods-ExplorerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		60B503A3839D535093F654F7 /* SQLite3.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SQLite3.swift; path = SQLite3.swift; sourceTree = "<group>"; };
+		74A99CA0F0E830018A5A7D98 /* MovingAverage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MovingAverage.swift; path = MovingAverage.swift; sourceTree = "<group>"; };
 		845214B91C4EF00FF549A5A0 /* Pods_Explorer.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Explorer.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		962020A7539C43F17C104A48 /* Pods-Explorer.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Explorer.release.xcconfig"; path = "Pods/Target Support Files/Pods-Explorer/Pods-Explorer.release.xcconfig"; sourceTree = "<group>"; };
-		96572C3F2441A50800648E30 /* TableView3.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TableView3.swift; sourceTree = "<group>"; };
-		9660082E24237319003D3F48 /* MemberData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberData.swift; sourceTree = "<group>"; };
 		967289FE211370F100DEC9AF /* UserPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreference.swift; sourceTree = "<group>"; };
-		96937EA624413F5C00FC565E /* TableView2.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TableView2.swift; sourceTree = "<group>"; };
 		969FD6FB20FC7A390084528C /* Morning Walk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Morning Walk.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		969FD6FE20FC7A390084528C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		969FD70020FC7A390084528C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -86,15 +82,11 @@
 		969FD71A20FC7A3A0084528C /* ExplorerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExplorerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		969FD71E20FC7A3A0084528C /* ExplorerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorerUITests.swift; sourceTree = "<group>"; };
 		969FD72020FC7A3A0084528C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		96AB076824235F4A0065C8AC /* MemberViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberViewCell.swift; sourceTree = "<group>"; };
-		96B370C12222611B003CC33F /* SQLite.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SQLite.swift; sourceTree = "<group>"; };
-		96E05DAD211A1C5000C2F6CA /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
-		96E05DAF211A1F6A00C2F6CA /* MapViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MapViewController.swift; sourceTree = "<group>"; };
 		96F1CBC323EFCA6000EC6BEB /* NetStatus.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetStatus.swift; sourceTree = "<group>"; };
-		96F4A55B243317BB00E7481C /* TableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableView.swift; sourceTree = "<group>"; };
-		96FCB3D224430F36000B2C2C /* Messager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Messager.swift; sourceTree = "<group>"; };
 		A0B506C54CFA3F75DE9EC73F /* Pods_ExplorerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExplorerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0EDD1488E897A628901C02B /* Location-Datatypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Location-Datatypes.swift"; path = "Location-Datatypes.swift"; sourceTree = "<group>"; };
 		A2B8B1FFD0D29E361CC5D32B /* Pods-ExplorerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerTests/Pods-ExplorerTests.release.xcconfig"; sourceTree = "<group>"; };
+		D2321CF8AA5A9F52662B3476 /* MeraKoi.m4a */ = {isa = PBXFileReference; includeInIndex = 1; name = MeraKoi.m4a; path = MeraKoi.m4a; sourceTree = "<group>"; };
 		E1BA04C1DCBAEF5AC12B4164 /* Pods-ExplorerUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExplorerUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ExplorerUITests/Pods-ExplorerUITests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -154,20 +146,16 @@
 				969FD6FE20FC7A390084528C /* AppDelegate.swift */,
 				969FD70720FC7A3A0084528C /* LaunchScreen.storyboard */,
 				969FD70220FC7A390084528C /* Main.storyboard */,
-				96E05DAF211A1F6A00C2F6CA /* MapViewController.swift */,
-				9660082E24237319003D3F48 /* MemberData.swift */,
-				96AB076824235F4A0065C8AC /* MemberViewCell.swift */,
 				969FD70A20FC7A3A0084528C /* Info.plist */,
 				96F1CBC323EFCA6000EC6BEB /* NetStatus.swift */,
-				96E05DAD211A1C5000C2F6CA /* Records.swift */,
-				96B370C12222611B003CC33F /* SQLite.swift */,
-				96F4A55B243317BB00E7481C /* TableView.swift */,
-				96937EA624413F5C00FC565E /* TableView2.swift */,
-				96572C3F2441A50800648E30 /* TableView3.swift */,
 				967289FE211370F100DEC9AF /* UserPreference.swift */,
 				969FD70020FC7A390084528C /* ViewController.swift */,
-				96FCB3D224430F36000B2C2C /* Messager.swift */,
 				969FD70520FC7A3A0084528C /* Assets.xcassets */,
+				A0EDD1488E897A628901C02B /* Location-Datatypes.swift */,
+				74A99CA0F0E830018A5A7D98 /* MovingAverage.swift */,
+				60B503A3839D535093F654F7 /* SQLite3.swift */,
+				534595622A6720E75C75272C /* FadingAudioEngine.swift */,
+				D2321CF8AA5A9F52662B3476 /* MeraKoi.m4a */,
 			);
 			path = Explorer;
 			sourceTree = "<group>";
@@ -333,6 +321,7 @@
 				969FD70920FC7A3A0084528C /* LaunchScreen.storyboard in Resources */,
 				969FD70620FC7A3A0084528C /* Assets.xcassets in Resources */,
 				969FD70420FC7A390084528C /* Main.storyboard in Resources */,
+				3A899B6B1B9B25DC97601C2A /* MeraKoi.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -432,18 +421,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				96F1CBC423EFCA6100EC6BEB /* NetStatus.swift in Sources */,
-				96B370C22222611B003CC33F /* SQLite.swift in Sources */,
-				96572C402441A50800648E30 /* TableView3.swift in Sources */,
-				96FCB3D324430F36000B2C2C /* Messager.swift in Sources */,
 				969FD70120FC7A390084528C /* ViewController.swift in Sources */,
 				967289FF211370F100DEC9AF /* UserPreference.swift in Sources */,
-				96AB076924235F4A0065C8AC /* MemberViewCell.swift in Sources */,
-				96E05DAE211A1C5000C2F6CA /* Records.swift in Sources */,
-				9660082F24237319003D3F48 /* MemberData.swift in Sources */,
-				96937EA724413F5C00FC565E /* TableView2.swift in Sources */,
-				96E05DB0211A1F6A00C2F6CA /* MapViewController.swift in Sources */,
-				96F4A55C243317BB00E7481C /* TableView.swift in Sources */,
 				969FD6FF20FC7A390084528C /* AppDelegate.swift in Sources */,
+				48344A86DD982BD214C2D3E7 /* Location-Datatypes.swift in Sources */,
+				5EF669E8CED048CC81594FA5 /* MovingAverage.swift in Sources */,
+				BE447AECE1827D54482155E4 /* SQLite3.swift in Sources */,
+				D6BB0E3F50BB10675F9A025E /* FadingAudioEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -625,6 +609,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5PXM46LJJF;
 				INFOPLIST_FILE = Explorer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -633,7 +618,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = PQR.Explorer;
 				PRODUCT_NAME = "Morning Walk";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -648,6 +633,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5PXM46LJJF;
 				INFOPLIST_FILE = Explorer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -656,7 +642,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = PQR.Explorer;
 				PRODUCT_NAME = "Morning Walk";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;

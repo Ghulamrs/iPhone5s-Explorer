@@ -1,8 +1,8 @@
 //
 //  NetStatus.swift
-//  NetStatus
+//  Explorer
 //
-//  Originally Created by Gabriel Theodoropoulos.
+//  Created by Gabriel Theodoropoulos.
 //  Copyright © 2019 Appcoda. All rights reserved.
 //
 

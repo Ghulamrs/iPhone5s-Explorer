@@ -2,68 +2,53 @@
 //  UserPreference.swift
 //  Explorer
 //
-//  Created by Home on 8/2/18 updated on 14/2/20
-//  Copyright © 2018 Home. All rights reserved.
+//  Created by G. R. Akhtar on 03/11/2025.
 //
 
 import Foundation
+import UIKit
 import GoogleMaps
 
-struct User: Equatable {
-    var pid: UInt
-    var name: String
-}
+infix operator ==
+infix operator !=
 
 final class UserPreference {
-    var pid : UInt!
-    var name: String!
-    var count:Int!
-    var lat:  Double! // home
-    var long: Double! // home
-
-    let COUNT = 1
-//    let url = "http://3.92.12.25"
-    var url = "http://idzeropoint.com"
-//    let url = "http://192.168.100.24/"
-    var lox: CLLocation!
+    static var url = "https://idzeropoint.com"  // http://52.7.204.47 // October 19, 2025
     static var shared = UserPreference()
-    
-    init() {
-        self.pid = 0
-        self.name = "unknown"
-        self.lox = CLLocation(latitude: 33.6938, longitude: 73.0652) // zero point, Islamabad
-        self.count = COUNT
-    }
+    static var users = [
+//      CLLResponse(id: 1, name: "Nokia3310", coordinate: CLLocation.zero1.coordinate),
+//      CLLResponse(id: 2, name: "Nokia-N81", coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 3, name: "iPhone",    coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 4, name: "Andoid",    coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 5, name: "iPhoneXI",  coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 6, name: "Samsung",   coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 7, name: "Huawe",     coordinate: CLLocation.zero1.coordinate),
+        CLLResponse(id: 8, name: "Xiaomi",    coordinate: CLLocation.zero1.coordinate),
+    ]
 
-    func saveUserInfo() {
-        self.lat = self.lox.coordinate.latitude
-        self.long = self.lox.coordinate.longitude
+    static let colors: [UIColor] = [
+        .red, .cyan, UIColor(red: 0.20, green: 0.78, blue: 0.35, alpha: 1), .purple, .orange,
+        UIColor(red: 1.0, green: 1.0, blue: 0.3, alpha: 1),
+        UIColor(red: 0.6, green: 0.5, blue: 0.3, alpha: 1),
+        UIColor(red: 0.35, green: 0.78, blue: 0.98, alpha: 1), .magenta, .blue
+    ]
 
-        let userDefaults = UserDefaults.standard
-        userDefaults.set(self.pid,   forKey: "pid")
-        userDefaults.set(self.name,  forKey: "name")
-        userDefaults.set(self.count, forKey: "count")
-        userDefaults.set(self.lat,   forKey: "lat")
-        userDefaults.set(self.long,  forKey: "long")
-        userDefaults.synchronize()
-    }
-
-    func loadUserInfo() -> Optional<Any> {
-        if let key = UserDefaults.standard.object(forKey: "pid") {
-            self.pid   = key as? UInt
-            self.name  = (UserDefaults.standard.object(forKey: "name")  as! String)
-            self.count = (UserDefaults.standard.object(forKey: "count") as! Int)
-            self.lat   = (UserDefaults.standard.object(forKey: "lat")   as! Double)
-            self.long  = (UserDefaults.standard.object(forKey: "long")  as! Double)
-            self.lox = CLLocation(latitude: self.lat, longitude: self.long)
-            return self.pid
+    func saveCoordinate(_ coord: CLLocationCoordinate2D) {
+        let encoder = JSONEncoder()
+        if let data = try? encoder.encode(coord) {
+            UserDefaults.standard.set(data, forKey: "lastLocation")
         }
-
-        return nil
     }
-
-    func update(pid:UInt, name:String) {
-        self.pid = pid
-        self.name = name
+    
+    func loadCoordinate() -> Optional<CLLocation> {
+        if let data = UserDefaults.standard.data(forKey: "lastLocation") {
+            let decoder = JSONDecoder()
+            if let loc = try? decoder.decode(CLLocationCoordinate2D.self, from: data) {
+                let endcodeStringLocations = String(data: data, encoding: .utf8)!
+                print(endcodeStringLocations)
+                return CLLocation(latitude: loc.latitude, longitude: loc.longitude)
+            }
+        }
+        return nil
     }
 }

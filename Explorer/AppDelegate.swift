@@ -14,7 +14,12 @@ import AudioToolbox
 // so the app runs the classic delegate-and-window lifecycle.
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
-    
+
+    // Without this the main storyboard is never installed and the screen stays
+    // black: UIKit hands the window to the delegate, and these sources were
+    // written when the scene owned it instead.
+    var window: UIWindow?
+
     var player: AVAudioPlayer!
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {

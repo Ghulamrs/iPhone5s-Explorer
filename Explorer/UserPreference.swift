@@ -15,16 +15,12 @@ infix operator !=
 final class UserPreference {
     static var url = "https://idzeropoint.com"  // http://52.7.204.47 // October 19, 2025
     static var shared = UserPreference()
-    static var users = [
-//      CLLResponse(id: 1, name: "Nokia3310", coordinate: CLLocation.zero1.coordinate),
-//      CLLResponse(id: 2, name: "Nokia-N81", coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 3, name: "iPhone",    coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 4, name: "Andoid",    coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 5, name: "iPhoneXI",  coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 6, name: "Samsung",   coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 7, name: "Huawe",     coordinate: CLLocation.zero1.coordinate),
-        CLLResponse(id: 8, name: "Xiaomi",    coordinate: CLLocation.zero1.coordinate),
-    ]
+    // The device roll is not kept here any more. It listed ids 3 to 8 with
+    // names compiled into the app, and the server disagreed with all of it -
+    // 3 is iPhoneXI there, not iPhone. setCLLocationi.php answers an empty lox
+    // with the caller's visible peers and their real names, so that is where
+    // the map gets them.
+
 
     static let colors: [UIColor] = [
         .red, .cyan, UIColor(red: 0.20, green: 0.78, blue: 0.35, alpha: 1), .purple, .orange,

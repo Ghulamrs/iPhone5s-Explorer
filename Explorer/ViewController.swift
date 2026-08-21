@@ -84,12 +84,10 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
         // has signed in.
         if DeviceSession.isIdentified { eye = UInt(DeviceSession.pid) }
 
-        // users is a list, and eye is a user_id - indexing one by the other
-        // read the wrong device (id 3 fetched element 3, which is id 6) and
-        // would run off the end entirely once eye came from the server.
-        if let me = UserPreference.users.first(where: { $0.id == eye }) {
-            p1 = me.coordinate
-        }
+        // The opening position is the last one this device saved, falling back
+        // to zero point. It used to be looked up in a compiled-in table whose
+        // every entry held that same zero point anyway, so nothing is lost by
+        // asking the table nothing at all.
         park = CLLocation(latitude: p1.latitude, longitude: p1.longitude)
         if let p2 = UserPreference.shared.loadCoordinate() {
             park = p2
@@ -412,27 +410,54 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
         }
     }
 */
-    func makeMarkers() {
-        for (index, user) in UserPreference.users.enumerated() {
-            let marker = GMSMarker(position: user.coordinate)
-            marker.title = user.name
-            marker.userData = user.id
-            marker.icon = GMSMarker.markerImage(with: UserPreference.colors[index])
-            marker.rotation = Double.random(in: -5...5)
-            marker.map = mapView
+    // Names arrive only on the answer to an empty lox - getCLLocationsFor asks
+    // for them, updateCLLocationsFor does not - so they are kept as they pass.
+    var peerNames: [UInt: String] = [:]
 
-            if user.id == eye {
-                marker.position = park.coordinate
-                marker.zIndex = 2
-            }
-            markerMap[user.id] = marker
+    func nameFor(_ user: CLLResponse) -> String {
+        if let n = user.name, !n.isEmpty { peerNames[user.id] = n; return n }
+        return peerNames[user.id] ?? "#\(user.id)"
+    }
+
+    // One marker per peer, made on demand. Colour follows the user_id rather
+    // than a position in a list, so it stays with a person as the roll changes
+    // and cannot index past the end of the table.
+    @discardableResult
+    func markerFor(_ user: CLLResponse) -> GMSMarker {
+        if let existing = markerMap[user.id] {
+            existing.title = nameFor(user)
+            return existing
         }
+        let marker = GMSMarker(position: user.coordinate)
+        marker.title = nameFor(user)
+        marker.userData = user.id
+        marker.icon = GMSMarker.markerImage(
+            with: UserPreference.colors[Int(user.id) % UserPreference.colors.count])
+        marker.rotation = Double.random(in: -5...5)
+        marker.map = mapView
+
+        if user.id == eye {
+            marker.position = park.coordinate
+            marker.zIndex = 2
+        }
+        markerMap[user.id] = marker
+        return marker
+    }
+
+    // The roll comes from the server. It used to come from a list compiled into
+    // the app, which disagreed with the server about who ids 3, 4 and 5 were,
+    // and which could not show anybody it had never heard of - so a peer the
+    // server knew about simply never appeared on the map.
+    func makeMarkers() {
+        guard let userLocations = self.lox else { return }
+        for user in userLocations { markerFor(user) }
     }
     
     func updateMarkers() {
         guard let userLocations = self.lox else { return }
         for lox in userLocations {
-            guard let marker = markerMap[lox.id] else { continue }
+            // Make one for anybody newly visible, rather than skipping them.
+            let marker = markerFor(lox)
             marker.position = lox.coordinate
         }
         

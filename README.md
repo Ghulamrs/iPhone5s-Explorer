@@ -182,6 +182,17 @@ sudo xcode-select -s /Applications/Xcode-26.app/Contents/Developer
 An archived Xcode that still targets iOS 12 is the whole insurance policy. It costs
 disk space and nothing else.
 
+**Xcode 27 reached that cliff** (its SDK says 15.0) and no Xcode 26 was kept, so
+`./build-and-install-xcode27.sh` builds with Xcode 27 alone: it gives the build system
+15.0 to pass its check, compiles and links for 12.0, rebuilds the storyboards, asset
+catalog and CocoaPods stub framework for 12.0, checks that every binary in the app says
+12.0, and signs with a valid local profile for `PQR.Explorer` that lists the phone.
+`NO_INSTALL=1` stops before the phone. Measured with Xcode 27.0 and 27.3.
+
+If `ideviceinstaller` says *Invalid HostID* or *user denied the trust dialog*, the
+phone no longer trusts this Mac: `idevicepair pair` with the phone unlocked, and tap
+Trust. Do not run `idevicepair unpair` - it makes the phone forget the Mac as well.
+
 **Two smaller ones.** The provisioning profile expires and must be regenerated — just
 re-run the script, which does it, while the Apple Developer membership is current. And
 `ideviceinstaller` comes from Homebrew, so `brew upgrade` keeps it working with the

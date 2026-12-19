@@ -20,6 +20,8 @@ import Darwin
 let STEP     = 35.0  // meters
 let ACCURACY = STEP/2.0  // meters
 let TURNGLE  = 18.0  // degrees
+let MOVING_SPEED: CLLocationSpeed = 0.5  // m/s; below it the course is not trusted
+let COURSE_HOLD: TimeInterval = 40  // s a course keeps the map, about one STEP at walking pace
 let UPDATE_VIEW = 3
 let HEADING_FILTER: CLLocationDegrees = 3.0
 let MIN_DISTANCE: CLLocationDistance = 10.0
@@ -50,6 +52,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
     var lockCount: Int = 0
     var p1 = CLLocation.zero1.coordinate // tracking user last location
     var heading1: CLHeading?
+    var courseTime: Date = .distantPast  // when the GPS last gave a direction of motion
     var deltaHeadings = [Double]()
     let points = GMSMutablePath()
     var polyline: GMSPolyline?
@@ -307,6 +310,11 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let loc = locations.last else { return }
+        // While moving, the direction of motion is straight ahead on the map: GPS course, not the compass.
+        if loc.course >= 0 && loc.speed >= MOVING_SPEED {
+            courseTime = Date()
+            mapView.animate(toBearing: loc.course)
+        }
         guard -1 < loc.horizontalAccuracy && loc.horizontalAccuracy <= ACCURACY else { return }
         if loc.speed > 0.01 && loc !=  park {
             hop += loc.distance(from: lock)
@@ -336,7 +344,10 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
             heading1 = heading
         }
         
-        mapView.animate(toBearing: heading.trueHeading)
+        // The compass turns the map only when standing still; while moving the course does.
+        if Date().timeIntervalSince(courseTime) > COURSE_HOLD && heading.trueHeading >= 0 {
+            mapView.animate(toBearing: heading.trueHeading)
+        }
     }
     
     func stampData(_ loc: CLLocation) {

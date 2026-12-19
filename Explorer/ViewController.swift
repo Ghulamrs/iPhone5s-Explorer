@@ -21,8 +21,7 @@ let STEP     = 35.0  // meters
 let ACCURACY = STEP/2.0  // meters
 let TURNGLE  = 18.0  // degrees
 let MOVING_SPEED: CLLocationSpeed = 0.5  // m/s; below it the course is not trusted
-let COURSE_HOLD: TimeInterval = 10  // s a course keeps the map, a few MAP_STEPs at walking pace
-let MAP_STEP: CLLocationDistance = 5.0  // m between position updates, so the map turns within 5 m
+let MAP_TURN: CLLocationDegrees = 5.0  // a compass change this large turns the map between positions
 let UPDATE_VIEW = 3
 let HEADING_FILTER: CLLocationDegrees = 3.0
 let MIN_DISTANCE: CLLocationDistance = 10.0
@@ -53,7 +52,9 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
     var lockCount: Int = 0
     var p1 = CLLocation.zero1.coordinate // tracking user last location
     var heading1: CLHeading?
-    var courseTime: Date = .distantPast  // when the GPS last gave a direction of motion
+    var headingOffset: CLLocationDegrees = 0  // walking direction minus where the phone points, at the last course
+    var trueHeadingNow: CLLocationDegrees = -1  // the compass's latest reading
+    var mapHeading: CLLocationDegrees = -1  // the bearing the map was last turned to
     var deltaHeadings = [Double]()
     let points = GMSMutablePath()
     var polyline: GMSPolyline?
@@ -270,7 +271,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
         manager.delegate = self
         
         manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
-        manager.distanceFilter = MAP_STEP  // recording keeps its own spacing (Hop, at least STEP)
+        manager.distanceFilter = STEP // Customize as needed
         
         manager.headingFilter = HEADING_FILTER
         manager.allowsBackgroundLocationUpdates = true
@@ -311,10 +312,11 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let loc = locations.last else { return }
-        // While moving, the direction of motion is straight ahead on the map: GPS course, not the compass.
+        // At each position the walking direction (GPS course) turns the map, and how far the phone
+        // points away from it is kept, so the compass can turn the map until the next position.
         if loc.course >= 0 && loc.speed >= MOVING_SPEED {
-            courseTime = Date()
-            mapView.animate(toBearing: loc.course)
+            if trueHeadingNow >= 0 { headingOffset = angleBetween(loc.course, trueHeadingNow) }
+            turnMap(to: loc.course)
         }
         guard -1 < loc.horizontalAccuracy && loc.horizontalAccuracy <= ACCURACY else { return }
         if loc.speed > 0.01 && loc !=  park {
@@ -345,12 +347,29 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
             heading1 = heading
         }
         
-        // The compass turns the map only when standing still; while moving the course does.
-        if Date().timeIntervalSince(courseTime) > COURSE_HOLD && heading.trueHeading >= 0 {
-            mapView.animate(toBearing: heading.trueHeading)
+        // Between positions the compass turns the map, corrected to the walking direction,
+        // whenever that bearing has moved MAP_TURN degrees.
+        trueHeadingNow = heading.trueHeading
+        let bearing = heading.trueHeading + headingOffset
+        if heading.trueHeading >= 0 && (mapHeading < 0 || abs(angleBetween(bearing, mapHeading)) >= MAP_TURN) {
+            turnMap(to: bearing)
         }
     }
     
+    // The signed difference a - b, folded into -180...180 degrees.
+    func angleBetween(_ a: CLLocationDegrees, _ b: CLLocationDegrees) -> CLLocationDegrees {
+        var d = (a - b).truncatingRemainder(dividingBy: 360)
+        if d > 180 { d -= 360 } else if d <= -180 { d += 360 }
+        return d
+    }
+
+    func turnMap(to bearing: CLLocationDegrees) {
+        var b = bearing.truncatingRemainder(dividingBy: 360)
+        if b < 0 { b += 360 }
+        mapHeading = b
+        mapView.animate(toBearing: b)
+    }
+
     func stampData(_ loc: CLLocation) {
         if loc.speed > 0.01 && loc != park {
             Hop = 0

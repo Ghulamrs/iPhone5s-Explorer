@@ -21,8 +21,7 @@ let STEP     = 35.0  // meters
 let ACCURACY = STEP/2.0  // meters
 let TURNGLE  = 18.0  // degrees
 let MOVING_SPEED: CLLocationSpeed = 0.5  // m/s; below it the course is not trusted
-let COURSE_HOLD: TimeInterval = 10  // s a course keeps the map, a few MAP_STEPs at walking pace
-let MAP_STEP: CLLocationDistance = 5.0  // m between position updates, so the map turns within 5 m
+let COURSE_HOLD: TimeInterval = 40  // s a course keeps the map, about one STEP at walking pace
 let UPDATE_VIEW = 3
 let HEADING_FILTER: CLLocationDegrees = 3.0
 let MIN_DISTANCE: CLLocationDistance = 10.0
@@ -270,7 +269,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate, GMSMapViewDel
         manager.delegate = self
         
         manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
-        manager.distanceFilter = MAP_STEP  // recording keeps its own spacing (Hop, at least STEP)
+        manager.distanceFilter = STEP // Customize as needed
         
         manager.headingFilter = HEADING_FILTER
         manager.allowsBackgroundLocationUpdates = true
